@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Codenames - Футбол</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Экран выбора команды -->
+        <div id="lobby-screen" class="screen">
+            <div class="header">
+                <h1>⚽ CODENAMES</h1>
+                <div id="countdown-display" class="countdown hidden"></div>
+            </div>
+            
+            <!-- Кнопка админ прав -->
+            <div id="admin-button-container" class="admin-container">
+                <button id="admin-btn" class="admin-btn">👑 АДМИН ПРАВА</button>
+            </div>
+            
+            <div class="teams-container">
+                <!-- Красная команда -->
+                <div class="team-panel red-team">
+                    <h2>🔴 КРАСНЫЕ</h2>
+                    <div class="roles">
+                        <div class="role-slot" data-team="red" data-role="spymaster">
+                            <div class="role-label">АГЕНТ</div>
+                            <button class="role-btn">ВЫБРАТЬ</button>
+                            <div class="player-name hidden"></div>
+                        </div>
+                        <div class="role-slot" data-team="red" data-role="operative">
+                            <div class="role-label">ИГРОК</div>
+                            <button class="role-btn">ВЫБРАТЬ</button>
+                            <div class="player-name hidden"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Синяя команда -->
+                <div class="team-panel blue-team">
+                    <h2>🔵 СИНИЕ</h2>
+                    <div class="roles">
+                        <div class="role-slot" data-team="blue" data-role="spymaster">
+                            <div class="role-label">АГЕНТ</div>
+                            <button class="role-btn">ВЫБРАТЬ</button>
+                            <div class="player-name hidden"></div>
+                        </div>
+                        <div class="role-slot" data-team="blue" data-role="operative">
+                            <div class="role-label">ИГРОК</div>
+                            <button class="role-btn">ВЫБРАТЬ</button>
+                            <div class="player-name hidden"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <button id="cancel-btn" class="cancel-btn hidden">❌ ОТМЕНИТЬ</button>
+        </div>
+        
+        <!-- Игровой экран -->
+        <div id="game-screen" class="screen hidden">
+            <div class="game-header">
+                <div class="team-indicator">
+                    <div class="team-score red-score">
+                        <span class="team-label">КРАСНЫЕ</span>
+                        <span id="red-remaining" class="score">9</span>
+                    </div>
+                    <div class="turn-indicator" id="turn-indicator">
+                        <div id="current-turn-text">ХОД КРАСНЫХ</div>
+                        <div id="timer">01:53</div>
+                    </div>
+                    <div class="team-score blue-score">
+                        <span class="team-label">СИНИЕ</span>
+                        <span id="blue-remaining" class="score">8</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Подсказка -->
+            <div id="clue-display" class="clue-display">
+                <span id="clue-text">ЖДИТЕ, ПОКА АГЕНТ ДАСТ ПОДСКАЗКУ</span>
+            </div>
+            
+            <!-- Игровое поле -->
+            <div id="game-board" class="game-board">
+                <!-- Карточки генерируются JS -->
+            </div>
+            
+            <!-- Панель агента -->
+            <div id="spymaster-panel" class="control-panel hidden">
+                <div class="input-group">
+                    <input type="text" id="clue-input" maxlength="20" placeholder="ПОДСКАЗКА (МАКС. 2 СЛОВА)">
+                    <select id="clue-number">
+                        <option value="0">0</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                    </select>
+                </div>
+                <button id="submit-clue" class="submit-btn">✓ ПОДТВЕРДИТЬ</button>
+            </div>
+            
+            <!-- Панель игрока -->
+            <div id="operative-panel" class="control-panel hidden">
+                <div class="operative-info">
+                    <span id="guesses-remaining">Попыток: 0</span>
+                </div>
+                <button id="end-turn" class="submit-btn">✓ ЗАВЕРШИТЬ ХОД</button>
+            </div>
+        </div>
+        
+        <!-- Экран победы -->
+        <div id="victory-screen" class="screen hidden">
+            <div class="victory-content">
+                <h1 id="victory-text">ПОБЕДА!</h1>
+                <div id="winner-team" class="winner-indicator"></div>
+                <button id="new-game-btn" class="submit-btn">НОВАЯ ИГРА</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
